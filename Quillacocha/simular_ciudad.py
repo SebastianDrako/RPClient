@@ -297,12 +297,14 @@ dist_road = nd.distance_transform_edt(~road_mask) * CELL
 
 # ============================================================== estado
 occ = np.zeros((H, W), np.int32)     # 0 libre · -1 damero/hitos · >0 id de calle orgánica
+reserved = np.zeros((H, W), bool)    # recintos (hospitales, cementerio) que el damero no puede invadir
 blocks = {}                          # (i, j) -> año en que se abrió la cuadra
 special = {}                         # (i, j) -> nombre del hito que ocupa la cuadra
 lots = []                            # solares: dict(pos, poly, built, kind, unit, ...)
 streets = []                         # calles orgánicas, conjuntos y senderos
 units = {}                           # unidad urbana (cuadra, calle de barrio, conjunto) -> estrato e historia
 landmarks = []                       # (nombre, (x, y), año, símbolo)
+compounds = []                       # recintos amurallados con pabellones (hospitales psiquiátricos)
 events = []                          # (año, texto)
 lot_grid = {}                        # índice espacial grueso para no solapar casas
 DENS = None                          # mezcla social alrededor de cada punto (se recalcula cada paso)
@@ -395,7 +397,7 @@ def block_ok(i, j, max_slope, year):
     probes = [c] + [gpt(i, j, a * 40, b * 40) for a in (-1, 1) for b in (-1, 1)]
     for p in probes:
         r_, c_ = rc(*p)
-        if occ[r_, c_] > 0 or dist_bigwater[r_, c_] < 35:
+        if occ[r_, c_] > 0 or reserved[r_, c_] or dist_bigwater[r_, c_] < 35:   # ni calles ajenas ni recintos
             return False
         if year < 1900 and (dist_water[r_, c_] < 30 or dist_stream[r_, c_] < 12):
             return False
@@ -591,6 +593,53 @@ def take_block(year, dmin, dmax, name):
     return k
 
 
+def built_reach(pct=95):
+    built = [np.linalg.norm(l["pos"] - PLAZA) for l in lots if l["built"] is not None]
+    return float(np.percentile(built, pct)) if built else 100.0
+
+
+def pick_site(dmin, dmax, score, clear_m, max_slope=10):
+    """Mejor punto con un claro libre de clear_m metros, entre dmin y dmax de la plaza.
+    Si no hay ninguno, relaja poco a poco la pendiente y el rango de distancias."""
+    dp = np.hypot(yy - pr, xx - pc) * CELL
+    for relax in range(5):
+        sl_max = max_slope + 3 * relax
+        lo, hi = dmin * (1 - .2 * relax), dmax + 500 * relax
+        free = (occ == 0) & ~water & (dist_stream > 25) & (slope < sl_max)
+        clear = nd.binary_erosion(free, iterations=max(1, int(clear_m / CELL)))
+        ok = clear & (dp > lo) & (dp < hi) & (xx > 40) & (xx < W - 40) & (yy > 40) & (yy < H - 40)
+        if ok.any():
+            sc = np.where(ok, score + rng.random((H, W)) * 0.3, -np.inf)
+            r_, c_ = np.unravel_index(np.argmax(sc), sc.shape)
+            return np.array(xy(r_, c_))
+    return None
+
+
+def place_compound(center, name, year, size, n_pav, symbol="+"):
+    """Recinto amurallado con pabellones y jardín, alineado con las curvas de nivel."""
+    r_, c_ = rc(*center)
+    h = math.atan2(-gy[r_, c_], gx[r_, c_]) + math.pi / 2
+    t = np.array([math.cos(h), math.sin(h)]); n_ = np.array([-t[1], t[0]])
+    a, b = size
+    wall = np.array([center + t * sa * a + n_ * sb * b for sa, sb in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
+    pav = []
+    cols = max(1, n_pav // 2)
+    for k in range(n_pav):
+        row, col = divmod(k, cols)
+        cu = -a + (2 * a) * (col + .5) / cols
+        cv = (-b * .45) if row == 0 else (b * .45)
+        pw, ph = (2 * a) / cols * .62, b * .5
+        pav.append(np.array([center + t * (cu + su * pw / 2) + n_ * (cv + sv * ph / 2)
+                             for su, sv in ((-1, -1), (1, -1), (1, 1), (-1, 1))]))
+    halo = np.vstack([wall, wall + 15 * (wall - center) / np.linalg.norm(wall - center, axis=1)[:, None]])
+    mark_occ(halo, -1)
+    r0, c0 = rc(halo[:, 0].min(), halo[:, 1].max()); r1, c1 = rc(halo[:, 0].max(), halo[:, 1].min())
+    reserved[r0:r1 + 1, c0:c1 + 1] = True
+    compounds.append(dict(name=name, year=year, wall=wall, pav=pav))
+    landmarks.append((name, center, year, symbol))
+    return center
+
+
 def outside_point(year, rmin, rmax, max_slope=9):
     built = [l["pos"] for l in lots if l["built"] is not None]
     reach = max([np.linalg.norm(p - PLAZA) for p in built] + [100])
@@ -652,7 +701,8 @@ def class_density():
 def nuisance_at(pos):
     n = 0.0
     for name, p, y, _ in landmarks:
-        if any(w in name for w in ("Cementerio", "Terminal", "mercado")):
+        # el estigma del manicomio pesaba como el del cementerio al escoger dónde vivir
+        if any(w in name for w in ("Cementerio", "Terminal", "mercado", "Asilo", "Hospital Mental")):
             n += math.exp(-np.linalg.norm(pos - p) / 200)
     return n
 
@@ -884,6 +934,11 @@ def render(ax, year, zoom=None, detail=True, color_by="estrato"):
         ecs_ = "#4d2a1e"
     ax.add_collection(PolyCollection([l["poly"] for l in built], facecolors=fcs_, edgecolors=ecs_,
                                      linewidths=.2, zorder=7))
+    for cp in compounds:
+        if cp["year"] <= year:
+            ax.add_patch(Polygon(cp["wall"], fc="#cfe3b8", ec="#3b2f22", lw=1.4, zorder=7.5))
+            ax.add_collection(PolyCollection(cp["pav"], facecolors="#f3ead6", edgecolors="#3b2f22",
+                                             linewidths=.7, zorder=7.6))
     for name, p, y, sym in landmarks:
         if y <= year:
             ax.plot(*p, sym, ms=8 if detail else 5, mfc="#f7e7b4", mec="#3b2f22", mew=.8, zorder=10)
@@ -910,13 +965,17 @@ MILESTONES = {
     1780: "La iglesia se reconstruye como catedral",
     1830: "Cementerio de las Ánimas, fuera del pueblo",
     1885: "Muelle sobre la laguna",
+    1890: "Asilo de Santa Dimpna, en una loma lejos del pueblo",
     1910: "Plaza de mercado El Frailejón",
+    1935: "Sanatorio Las Brumas, para el reposo de las familias ricas",
     1945: "Hospital San Rafael",
-    1952: "Colegio Departamental",
-    1958: "Llega la carretera pavimentada",
+    1950: "Colegio Departamental",
+    1960: "Llega la carretera pavimentada",
     1965: "Primeros barrios de ladera",
+    1970: "Hospital Mental Departamental",
     1985: "Terminal de transporte",
-    1996: "Coliseo cubierto",
+    1995: "Coliseo cubierto",
+    2010: "Clínica de Salud Mental Altos de la Laguna",
 }
 
 YEARS = list(range(1600, 2026, 5))
@@ -953,6 +1012,8 @@ for year in YEARS:
         if p is not None:
             wall = np.array([p + a * 35 * U + b * 35 * V for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
             mark_occ(wall, -1)
+            r0, c0 = rc(wall[:, 0].min(), wall[:, 1].max()); r1, c1 = rc(wall[:, 0].max(), wall[:, 1].min())
+            reserved[r0:r1 + 1, c0:c1 + 1] = True
             landmarks.append(("Cementerio de las Ánimas", p, year, "s"))
     if year == 1885:
         lr, lc = np.nonzero(lake)
@@ -976,6 +1037,26 @@ for year in YEARS:
     if year == 1995:
         k = take_block(year, 500, 1200, "Coliseo cubierto")
         if k: landmarks.append(("Coliseo cubierto", gpt(*k), year, "H"))
+    # --- hospitales psiquiátricos, cada uno con la lógica de ubicación de su época
+    if year == 1890:     # asilo religioso: aislado, en alto, con camino al pueblo
+        reach = built_reach()
+        p = pick_site(reach + 350, reach + 1100, (dem - dem.mean()) / 40 - dist_road / 800, 70, 12)
+        if p is not None:
+            place_compound(p, "Asilo de Santa Dimpna", year, (60, 40), 4)
+    if year == 1935:     # sanatorio privado: páramo abierto con vista a la laguna, lejos de todo
+        p = pick_site(1300, 2700, 3 * view - dist_road / 900, 80, 10)
+        if p is not None:
+            place_compound(p, "Sanatorio Las Brumas", year, (55, 35), 3)
+    if year == 1970:     # hospital mental público: grande, en el borde de la ciudad, junto a la carretera
+        reach = built_reach(90)
+        p = pick_site(reach + 50, reach + 700, -dist_road / 120, 95, 9)
+        if p is not None:
+            place_compound(p, "Hospital Mental Departamental", year, (85, 50), 6)
+    if year == 2010:     # clínica privada: cerca del sector de estratos altos
+        hi_r = nd.zoom(DENS[1][0], (H / DENS[1][0].shape[0], W / DENS[1][0].shape[1]), order=1)[:H, :W]
+        p = pick_site(300, 2600, 3 * hi_r + view - dist_road / 500, 45, 12)
+        if p is not None:
+            place_compound(p, "Clínica de Salud Mental Altos de la Laguna", year, (40, 25), 2)
     if year % 25 == 0 and year >= 1900:
         take_block(year, 300, 1300, "Parque")
     if year in MILESTONES:
@@ -1077,7 +1158,9 @@ def name_barrios():
                             estrato_promedio=round(e_mean, 1), tipo=cat, casas=len(members),
                             fundado_hacia=int(min(l["built"] for l in members)), mediana_construccion=year_med,
                             vista_laguna=round(float(np.mean([at(view, *l["pos"]) for l in members])), 2),
-                            centro=[float(c) for c in cent[i]]))
+                            # etiqueta sobre la casa del barrio más cercana al centroide (nunca en el vacío)
+                            centro=[float(c) for c in min((l["pos"] for l in members),
+                                                          key=lambda q: np.linalg.norm(q - cent[i]))]))
     center = [l for l in lots if l["built"] is not None and l["d"] <= 380]
     ce = np.array([lot_est(l) for l in center])
     barrios.insert(0, dict(nombre="Centro Histórico", estrato_predominante=int(np.bincount(ce).argmax()),
@@ -1101,15 +1184,17 @@ def final_map(color_by, out_name):
     fig, ax = plt.subplots(figsize=(13, 13), facecolor="#f4efe4")
     render(ax, 2025, detail=True, color_by=color_by)
     named = [(n_, p) for n_, p, y, s_ in landmarks]
+    corner = {cp["name"]: cp["wall"][2] + (cp["wall"][2] - cp["wall"][0]) * .12 for cp in compounds}
     for k, (name, p) in enumerate(named, 1):
-        ax.text(*p, str(k), fontsize=7.5, weight="bold", color="white", ha="center", va="center", zorder=14,
+        ax.text(*corner.get(name, p), str(k), fontsize=7.5, weight="bold", color="white", ha="center", va="center", zorder=14,
                 bbox=dict(boxstyle="circle,pad=.25", fc="#7a2e1f", ec="white", lw=.8))
     lr_, lc_ = np.nonzero(lake)
-    placed = [xy(lr_.mean(), lc_.mean())] + [tuple(p) for n_, p in named]
+    road_lbl = [tuple(road[-10]) for road in ROADS.values() if len(road) > 15]
+    placed = [xy(lr_.mean(), lc_.mean())] + [tuple(p) for n_, p in named] + road_lbl
     for b in BARRIOS:
         txt = b["nombre"].upper() + (f"\nestrato {b['estrato_predominante']}" if color_by == "estrato" else "")
         x_, y_ = b["centro"]
-        for k_ in range(16):   # desplaza la etiqueta si choca con otra ya puesta
+        for k_ in range(6):   # desplaza la etiqueta (como mucho ~570 m) si choca con otra ya puesta
             if all(abs(x_ - px) > 760 or abs(y_ - py) > 230 for px, py in placed[:1] + placed[len(named) + 1:]) and \
                     all(abs(x_ - px) > 420 or abs(y_ - py) > 150 for px, py in placed[1:len(named) + 1]):
                 break
