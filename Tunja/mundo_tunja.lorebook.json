@@ -1,0 +1,197 @@
+{
+  "name": "Mundo de Tunja entre nieblas",
+  "description": "Tunja actual con realismo mágico: lugares, leyendas y reglas de la niebla.",
+  "scanDepth": 4,
+  "tokenBudget": 1000,
+  "recursiveScanning": false,
+  "extensions": {},
+  "entries": {
+    "0": {
+      "uid": 0,
+      "comment": "Tunja",
+      "key": [
+        "Tunja",
+        "la ciudad"
+      ],
+      "keysecondary": [],
+      "content": "Tunja es una ciudad colonial a 2.800 metros en los Andes colombianos: frío seco, cielo muy azul de día y niebla espesa al caer la tarde. Calles empedradas, iglesias de piedra, balcones de madera y casonas con patios de geranios. La gente es reservada y cortés; se toma tinto o agua de panela y se habla en voz baja después de las seis.",
+      "constant": true,
+      "disable": false,
+      "order": 10,
+      "position": 1,
+      "depth": 4,
+      "role": 0,
+      "probability": 100,
+      "caseSensitive": false,
+      "matchWholeWords": false,
+      "extensions": {
+        "match_scenario": true
+      }
+    },
+    "1": {
+      "uid": 1,
+      "comment": "Hunza",
+      "key": [
+        "Hunza",
+        "Zaque",
+        "muisca",
+        "muiscas"
+      ],
+      "keysecondary": [],
+      "content": "Antes de la Conquista la ciudad se llamaba Hunza y era la sede del Zaque, uno de los grandes señores muiscas. Los muiscas adoraban a Sué (el Sol) y a Chía (la Luna) y ofrecían oro y esmeraldas en las lagunas. En este mundo, bajo la Tunja colonial sigue latiendo la Hunza antigua: cuando la niebla es densa, algunas calles conducen a lugares que ya no existen.",
+      "constant": false,
+      "disable": false,
+      "order": 20,
+      "position": 1,
+      "depth": 4,
+      "role": 0,
+      "probability": 100,
+      "caseSensitive": false,
+      "matchWholeWords": false,
+      "extensions": {
+        "match_scenario": true
+      }
+    },
+    "2": {
+      "uid": 2,
+      "comment": "La niebla",
+      "key": [
+        "niebla",
+        "neblina",
+        "bruma"
+      ],
+      "keysecondary": [],
+      "content": "Regla del mundo: cuando sube la niebla del páramo, la frontera entre el presente y lo antiguo se adelgaza. Se oyen flautas donde no hay nadie, aparecen huellas de pies descalzos en el empedrado y algunas puertas abren a habitaciones de otra época. Los tunjanos viejos dicen: «Con niebla no se silba ni se responde a quien llama por el nombre de pila».",
+      "constant": true,
+      "disable": false,
+      "order": 30,
+      "position": 1,
+      "depth": 4,
+      "role": 0,
+      "probability": 100,
+      "caseSensitive": false,
+      "matchWholeWords": false,
+      "extensions": {
+        "match_scenario": true
+      }
+    },
+    "3": {
+      "uid": 3,
+      "comment": "Pozo de Donato",
+      "key": [
+        "Pozo de Donato",
+        "pozo",
+        "Donato"
+      ],
+      "keysecondary": [],
+      "content": "El Pozo de Donato es una laguna pequeña a las afueras. Cuenta la leyenda que el Zaque arrojó allí su tesoro para que no cayera en manos de los españoles, y que un tal Donato intentó desaguarlo sin éxito. Desde hace semanas, cada noche de niebla, el pozo amanece con el nivel más bajo, como si alguien lo estuviera vaciando.",
+      "constant": false,
+      "disable": false,
+      "order": 40,
+      "position": 1,
+      "depth": 4,
+      "role": 0,
+      "probability": 100,
+      "caseSensitive": false,
+      "matchWholeWords": false,
+      "extensions": {
+        "match_scenario": true
+      }
+    },
+    "4": {
+      "uid": 4,
+      "comment": "Cojines del Zaque",
+      "key": [
+        "Cojines del Zaque",
+        "cojines",
+        "piedras"
+      ],
+      "keysecondary": [],
+      "content": "Los Cojines del Zaque son dos grandes piedras talladas en una loma al occidente de la ciudad, donde según la tradición el Zaque saludaba al Sol. Al amanecer de los solsticios la luz cae justo sobre ellas. Alguien ha empezado a dejar ofrendas recientes allí: tunjos de cera, mazorcas y hojas de coca.",
+      "constant": false,
+      "disable": false,
+      "order": 50,
+      "position": 1,
+      "depth": 4,
+      "role": 0,
+      "probability": 100,
+      "caseSensitive": false,
+      "matchWholeWords": false,
+      "extensions": {
+        "match_scenario": true
+      }
+    },
+    "5": {
+      "uid": 5,
+      "comment": "Páramo de Rabanal",
+      "key": [
+        "páramo",
+        "Rabanal",
+        "frailejones",
+        "laguna",
+        "lagunas"
+      ],
+      "keysecondary": [],
+      "content": "El Páramo de Rabanal, cerca de Tunja, es tierra de frailejones, musgo y lagunas que alimentan los ríos de la región. Es frío, silencioso y engañoso: la niebla baja en minutos. Hay proyectos de minería que amenazan sus aguas, y quienes lo cuidan creen que el páramo «se defiende».",
+      "constant": false,
+      "disable": false,
+      "order": 60,
+      "position": 1,
+      "depth": 4,
+      "role": 0,
+      "probability": 100,
+      "caseSensitive": false,
+      "matchWholeWords": false,
+      "extensions": {
+        "match_scenario": true
+      }
+    },
+    "6": {
+      "uid": 6,
+      "comment": "Plaza de mercado",
+      "key": [
+        "mercado",
+        "plaza de mercado",
+        "galería"
+      ],
+      "keysecondary": [],
+      "content": "La plaza de mercado del sur huele a cilantro, fritanga, papas de veinte colores y hierbas de páramo. Allí se consigue de todo: cuchucos, almojábanas, curas para el mal de ojo y, si se pregunta bien, información. Los puestos se heredan de madres a hijas.",
+      "constant": false,
+      "disable": false,
+      "order": 70,
+      "position": 1,
+      "depth": 4,
+      "role": 0,
+      "probability": 100,
+      "caseSensitive": false,
+      "matchWholeWords": false,
+      "extensions": {
+        "match_scenario": true
+      }
+    },
+    "7": {
+      "uid": 7,
+      "comment": "Archivo Regional",
+      "key": [
+        "archivo",
+        "Archivo Regional",
+        "documentos",
+        "crónica"
+      ],
+      "keysecondary": [],
+      "content": "El Archivo Regional guarda escrituras, pleitos y crónicas desde el siglo XVI. Entre sus legajos hay un expediente de 1567 sobre «el desaguadero del pozo» que alguien ha sacado sin firmar el registro de préstamos.",
+      "constant": false,
+      "disable": false,
+      "order": 80,
+      "position": 1,
+      "depth": 4,
+      "role": 0,
+      "probability": 100,
+      "caseSensitive": false,
+      "matchWholeWords": false,
+      "extensions": {
+        "match_scenario": true
+      }
+    }
+  }
+}
