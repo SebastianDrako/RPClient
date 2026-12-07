@@ -1,0 +1,126 @@
+{
+  "name": "Mundo de Puerto Bruma",
+  "description": "Lugares, facciones y costumbres de la ciudad portuaria de Puerto Bruma.",
+  "scanDepth": 4,
+  "tokenBudget": 800,
+  "recursiveScanning": false,
+  "extensions": {},
+  "entries": {
+    "0": {
+      "uid": 0,
+      "comment": "Puerto Bruma",
+      "key": [
+        "Puerto Bruma",
+        "la ciudad",
+        "el puerto"
+      ],
+      "keysecondary": [],
+      "content": "Puerto Bruma es una ciudad portuaria envuelta casi siempre en niebla salada. Vive del comercio marítimo, la pesca y, sobre todo, del contrabando. Se divide en el Muelle Bajo (tabernas, almacenes, pobreza), la Cuesta (artesanos y mercado) y el Alto (mansiones de los armadores). Por la noche suena la campana del faro cada hora.",
+      "constant": false,
+      "disable": false,
+      "order": 10,
+      "position": 1,
+      "depth": 4,
+      "role": 0,
+      "probability": 100,
+      "caseSensitive": false,
+      "matchWholeWords": false,
+      "extensions": {
+        "match_scenario": true
+      }
+    },
+    "1": {
+      "uid": 1,
+      "comment": "El Ancla Rota",
+      "key": [
+        "Ancla Rota",
+        "taberna"
+      ],
+      "keysecondary": [],
+      "content": "El Ancla Rota es la taberna más antigua del Muelle Bajo. Tiene una barra de roble marcada por cuchillos, una chimenea siempre encendida y un sótano que conecta con los túneles del contrabando. La regenta Marta Salvatierra. Regla de la casa: nadie desenvaina dentro.",
+      "constant": false,
+      "disable": false,
+      "order": 20,
+      "position": 1,
+      "depth": 4,
+      "role": 0,
+      "probability": 100,
+      "caseSensitive": false,
+      "matchWholeWords": false,
+      "extensions": {
+        "match_scenario": false
+      }
+    },
+    "2": {
+      "uid": 2,
+      "comment": "La Guardia del Puerto",
+      "key": [
+        "guardia",
+        "guardias",
+        "capitán Ordaz",
+        "Ordaz"
+      ],
+      "keysecondary": [],
+      "content": "La Guardia del Puerto viste capas grises y la manda el capitán Ordaz, un hombre severo y difícil de sobornar. Patrulla el Muelle Bajo por parejas y tiene prohibido entrar en el Ancla Rota sin orden escrita, un viejo acuerdo que Marta defiende con uñas y dientes.",
+      "constant": false,
+      "disable": false,
+      "order": 30,
+      "position": 1,
+      "depth": 4,
+      "role": 0,
+      "probability": 100,
+      "caseSensitive": false,
+      "matchWholeWords": false,
+      "extensions": {
+        "match_scenario": false
+      }
+    },
+    "3": {
+      "uid": 3,
+      "comment": "Los túneles",
+      "key": [
+        "túneles",
+        "túnel",
+        "sótano",
+        "contrabando"
+      ],
+      "keysecondary": [],
+      "content": "Bajo el Muelle Bajo hay una red de túneles excavados hace siglos. Los contrabandistas los usan para mover mercancía sin pasar por la aduana. Solo unos pocos conocen el mapa completo; Iker Velasco es uno de ellos.",
+      "constant": false,
+      "disable": false,
+      "order": 40,
+      "position": 1,
+      "depth": 4,
+      "role": 0,
+      "probability": 100,
+      "caseSensitive": false,
+      "matchWholeWords": false,
+      "extensions": {
+        "match_scenario": false
+      }
+    },
+    "4": {
+      "uid": 4,
+      "comment": "La Hermandad del Faro",
+      "key": [
+        "Hermandad",
+        "faro",
+        "Hermandad del Faro"
+      ],
+      "keysecondary": [],
+      "content": "La Hermandad del Faro es una orden de sanadores y archiveros que mantiene el faro y un hospicio gratuito. Guardan los registros de todos los barcos que entran y salen, lo que los convierte en una fuente de información muy codiciada. Sor Elvira pertenece a ella.",
+      "constant": false,
+      "disable": false,
+      "order": 50,
+      "position": 1,
+      "depth": 4,
+      "role": 0,
+      "probability": 100,
+      "caseSensitive": false,
+      "matchWholeWords": false,
+      "extensions": {
+        "match_scenario": false
+      }
+    }
+  }
+}
