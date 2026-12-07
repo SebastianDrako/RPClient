@@ -1,0 +1,123 @@
+[
+  {
+    "nombre": "Centro Histórico",
+    "estrato_predominante": 2,
+    "estrato_promedio": 2.3,
+    "tipo": "centro",
+    "casas": 382,
+    "fundado_hacia": 1600,
+    "mediana_construccion": 1840,
+    "vista_laguna": 0.59,
+    "descripcion": "centro fundacional"
+  },
+  {
+    "nombre": "Villa del Páramo",
+    "estrato_predominante": 3,
+    "estrato_promedio": 3.7,
+    "tipo": "medio",
+    "casas": 559,
+    "fundado_hacia": 1975,
+    "mediana_construccion": 2000,
+    "vista_laguna": 0.03,
+    "descripcion": "barrio de clase media"
+  },
+  {
+    "nombre": "La Chorrera",
+    "estrato_predominante": 2,
+    "estrato_promedio": 2.1,
+    "tipo": "bajo_viejo",
+    "casas": 555,
+    "fundado_hacia": 1810,
+    "mediana_construccion": 1910,
+    "vista_laguna": 0.55,
+    "descripcion": "barrio popular antiguo"
+  },
+  {
+    "nombre": "Barrio Obrero",
+    "estrato_predominante": 2,
+    "estrato_promedio": 1.5,
+    "tipo": "obrero",
+    "casas": 465,
+    "fundado_hacia": 1970,
+    "mediana_construccion": 1980,
+    "vista_laguna": 0.45,
+    "descripcion": "barrio obrero planificado"
+  },
+  {
+    "nombre": "San Isidro",
+    "estrato_predominante": 3,
+    "estrato_promedio": 3.3,
+    "tipo": "medio",
+    "casas": 745,
+    "fundado_hacia": 1945,
+    "mediana_construccion": 1975,
+    "vista_laguna": 0.25,
+    "descripcion": "barrio de clase media"
+  },
+  {
+    "nombre": "Primero de Mayo",
+    "estrato_predominante": 1,
+    "estrato_promedio": 1.5,
+    "tipo": "obrero",
+    "casas": 542,
+    "fundado_hacia": 1985,
+    "mediana_construccion": 1990,
+    "vista_laguna": 0.0,
+    "descripcion": "barrio obrero planificado"
+  },
+  {
+    "nombre": "La Concordia",
+    "estrato_predominante": 2,
+    "estrato_promedio": 1.7,
+    "tipo": "obrero",
+    "casas": 354,
+    "fundado_hacia": 1995,
+    "mediana_construccion": 2000,
+    "vista_laguna": 0.0,
+    "descripcion": "barrio obrero planificado"
+  },
+  {
+    "nombre": "Siete de Agosto",
+    "estrato_predominante": 1,
+    "estrato_promedio": 2.0,
+    "tipo": "invasion",
+    "casas": 466,
+    "fundado_hacia": 1645,
+    "mediana_construccion": 1980,
+    "vista_laguna": 0.18,
+    "descripcion": "barrio popular de origen informal"
+  },
+  {
+    "nombre": "Altos de la Laguna",
+    "estrato_predominante": 4,
+    "estrato_promedio": 4.9,
+    "tipo": "alto_nuevo",
+    "casas": 553,
+    "fundado_hacia": 1870,
+    "mediana_construccion": 1975,
+    "vista_laguna": 0.76,
+    "descripcion": "conjunto/residencial reciente de clase alta"
+  },
+  {
+    "nombre": "El Carmen",
+    "estrato_predominante": 2,
+    "estrato_promedio": 1.8,
+    "tipo": "obrero",
+    "casas": 653,
+    "fundado_hacia": 1960,
+    "mediana_construccion": 1970,
+    "vista_laguna": 0.98,
+    "descripcion": "barrio obrero planificado"
+  },
+  {
+    "nombre": "Policarpa",
+    "estrato_predominante": 2,
+    "estrato_promedio": 1.6,
+    "tipo": "obrero",
+    "casas": 629,
+    "fundado_hacia": 1935,
+    "mediana_construccion": 1955,
+    "vista_laguna": 0.0,
+    "descripcion": "barrio obrero planificado"
+  }
+]
