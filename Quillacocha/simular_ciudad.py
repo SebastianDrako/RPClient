@@ -1252,6 +1252,13 @@ def final_map(color_by, out_name):
 
 final_map("estrato", "quillacocha_2025.png")
 final_map("epoca", "quillacocha_2025_epocas.png")
+# recintos y vías, para los planos de detalle (plano_asilo.py)
+with open(os.path.join(HERE, "recintos_2025.json"), "w", encoding="utf-8") as f:
+    json.dump({"semilla": SEED, "plaza": [float(v) for v in PLAZA],
+               "recintos": [{"nombre": cp["name"], "fundado": cp["year"],
+                             "muro": [[float(a), float(b)] for a, b in cp["wall"]]} for cp in compounds],
+               "vias": {k: [[float(a), float(b)] for a, b in v] for k, v in ROADS.items()}},
+              f, ensure_ascii=False, indent=1)
 counts = np.bincount([lot_est(l) for l in lots if l["built"] is not None], minlength=7)[1:]
 print("Casas por estrato 2025:", {f"E{k + 1}": int(c) for k, c in enumerate(counts)})
 for b in BARRIOS:
